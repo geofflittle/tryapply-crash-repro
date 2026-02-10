@@ -1,0 +1,20 @@
+pragma language_version 0.20.0;
+
+import CompactStandardLibrary;
+
+export ledger token_color: Bytes<32>;
+ledger nonce: Bytes<32>;
+
+constructor(color: Bytes<32>, initial_nonce: Bytes<32>) {
+    token_color = disclose(color);
+    nonce = disclose(initial_nonce);
+}
+
+export circuit mint(amount: Uint<64>): ShieldedCoinInfo {
+    return mintShieldedToken(
+        token_color,
+        disclose(amount),
+        nonce,
+        left<ZswapCoinPublicKey, ContractAddress>(ownPublicKey())
+    );
+}
